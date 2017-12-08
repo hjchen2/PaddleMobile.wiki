@@ -1,10 +1,10 @@
-下面的编译过程要求在linux环境上进行，由于编译过程中会自动下载依赖包，所以机器需要能联网，OSX环境会出现各种奇怪的问题，暂时还没有解决。编译过程主要参考paddle mobile中相关的文档，但这些文档非常分散，而且很容易给读者造成困扰。本文结合实践将编译和部署的整个过程记录一下。
+下面的编译过程要求在linux环境上进行，由于编译过程中会自动下载依赖包，所以机器要求能联网，OSX环境会出现各种奇怪的问题，暂时还没有解决。编译过程主要参考官方paddle mobile中相关的文档，但这些文档非常分散，而且很容易给读者造成困扰。本文结合实践将编译和部署的整个过程记录一下。
 
 ## 构建独立工具链
 
 一般情况下，将代码编译成android平台的可执行程序可以使用Android NDK提供的ndk-build工具，ndk-build依赖jni文件夹，所以需要将代码放至jni目录下，另外还必须得有Android.mk和Application.mk这两个文件。Android.mk文件中定义代码目录、源文件、依赖包和编译链接的一些信息，Application.mk中可以指定编译的目标平台等信息。更改代码或目标平台都可能需要对Application.mk和Android.mk进行改动，甚至需要改jni文件和java工程。
 
-可以通过构建独立的工具链来为了避免多处改动，不同的目标平台只需要指定不同平台的独立工具链即可，并且独立工具链可以结合cmake进行交叉编译。
+我们可以通过构建独立的工具链来为了避免多处改动，不同的目标平台只需要指定不同平台的独立工具链即可，并且独立工具链可以结合cmake进行交叉编译。
 
 - 首先下载Android NDK
 
@@ -68,7 +68,7 @@ make install
 
 注意：
 
-可能在cmake的过程中会报错"No CMAKE_Go_COMPILER could be found"，这时需要手动设置一下go的路径，比如设置-DCMAKE_Go_COMPILER=/home/nlp/chenhoujiang/go/bin/go。
+可能在cmake的过程中会报错"No CMAKE_Go_COMPILER could be found"，这时需要手动设置一下go的路径，比如设置-DCMAKE_Go_COMPILER=/home/xxx/xxx/go/bin/go。
 
 paddle mobile文档中说设置CMAKE_SYSTEM_NAME=Android会自动将WITH_PYTHON、WITH_AVX等设为OFF，实际上并没有，所以一开始我们编出来的静态库有100多M，动态库也有70多M。手动OFF一些选项后，最终在一台ubuntu的虚拟机上编译的paddle_capi_whole静态库在10M左右，另一台centos机器上编出来是13Mz左右。完整的编译命令如上所示。
 
