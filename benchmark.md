@@ -1,4 +1,4 @@
-- mobilenet benchmark on xiaomi MI5    
+- mobilenet benchmark on xiaomi MI5 armv7-a   
   fator=1.0
 
   | framework     | speed    | cpu     | memory   | size     |
