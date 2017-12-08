@@ -119,7 +119,7 @@ make
 ## 准备模型   
 - caffe2paddle    
 将caffe预训练的mobilenet模型转换成paddle模型，转换时要求已经安装好了python paddlepaddle和python caffe。
-转换过程可以参考[paddlepaddle官方说明](https://github.com/PaddlePaddle/models/tree/develop/image_classification/caffe2paddle)。
+转换过程可以参考[paddlepaddle关于caffe2paddle的说明](https://github.com/PaddlePaddle/models/tree/develop/image_classification/caffe2paddle)。
 
 - 合并模型   
-准备paddle mobilenet的模型结构文件，并将最后一层全连接层用1*1的卷积层替换，使用merge脚本将模型结构文件和模型参数合并成一个模型文件。详细过程可以参考paddlepaddle官方说明
+准备paddle mobilenet的模型结构文件，并将最后一层全连接层用1*1的卷积层替换，使用merge脚本将模型结构文件和模型参数合并成一个模型文件。详细过程可以参考[paddlepaddle关于合并模型的说明](https://github.com/PaddlePaddle/Mobile/blob/develop/tools/merge_config_parameters/README.md)
