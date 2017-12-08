@@ -86,7 +86,7 @@ paddle mobile文档中说设置CMAKE_SYSTEM_NAME=Android会自动将WITH_PYTHON�
 paddle_error ret = paddle_gradient_machine_create_for_inference_with_parameters(
             &machine, mobilenet_bin.data(), len);
 ```
-- 数据预处理
+- 数据预处理   
 由于paddle卷积要求图片是BGR格式的，因此对于RGBA的输入需要做一次转换，并且对数据进行预处理。
 ```c++
         // RGBA --> RGB
