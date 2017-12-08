@@ -8,7 +8,7 @@
   |ncnn           |          |         |          |          |
   |caffe2         |          |         |          |          |
 
-fator=1.0 两线程
+  fator=1.0 两线程
 
   | framework     | speed    | cpu     | memory   | size     |
   |:-------------:|:--------:|:-------:|:--------:|:--------:|
@@ -17,7 +17,7 @@ fator=1.0 两线程
   |ncnn           |          |         |          |          |
   |caffe2         |          |         |          |          |
 
-fator=1.0 四线程
+  fator=1.0 四线程
 
   | framework     | speed    | cpu     | memory   | size     |
   |:-------------:|:--------:|:-------:|:--------:|:--------:|
