@@ -3,25 +3,9 @@
 
   | framework     | speed    | cpu     | memory   | size     |
   |:-------------:|:--------:|:-------:|:--------:|:--------:|
-  |paddlepaddle   |          |         |          |          |
+  |paddlepaddle   |  320ms   | 25%     | 22M      |  3M      |
   |tensorflow-lite|          |         |          |          |
   |ncnn           |          |         |          |          |
-  |caffe2         |          |         |          |          |
-
-  fator=1.0 两线程
-
-  | framework     | speed    | cpu     | memory   | size     |
-  |:-------------:|:--------:|:-------:|:--------:|:--------:|
-  |paddlepaddle   |          |         |          |          |
-  |tensorflow-lite|          |         |          |          |
-  |ncnn           |          |         |          |          |
-  |caffe2         |          |         |          |          |
-
-  fator=1.0 四线程
-
-  | framework     | speed    | cpu     | memory   | size     |
-  |:-------------:|:--------:|:-------:|:--------:|:--------:|
-  |paddlepaddle   |          |         |          |          |
-  |tensorflow-lite|          |         |          |          |
-  |ncnn           |          |         |          |          |
+  |ncnn(2 threads)|          |         |          |          |
+  |ncnn(4 threads)|          |         |          |          |
   |caffe2         |          |         |          |          |
