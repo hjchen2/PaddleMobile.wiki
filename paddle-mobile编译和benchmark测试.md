@@ -72,11 +72,11 @@ make install
 
 paddle mobile文档中说设置CMAKE_SYSTEM_NAME=Android会自动将WITH_PYTHON、WITH_AVX等设为OFF，实际上并没有，所以一开始我们编出来的静态库有100多M，动态库也有70多M。手动OFF一些选项后，最终在一台ubuntu的虚拟机上编译的paddle_capi_whole静态库在10M左右，另一台centos机器上编出来是13Mz左右。完整的编译命令如上所示。
 
-##demo开发和编译
+## demo开发和编译
 
 
 
-##合并模型
+## 准备模型
 
 paddle没有
 
