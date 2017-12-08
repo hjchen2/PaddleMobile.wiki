@@ -118,7 +118,7 @@ make
 
 ## 准备模型   
 - caffe2paddle    
-将caffe训练的mobilenet模型转换成paddle模型
+将caffe预训练的mobilenet模型转换成paddle模型
 
 - 合并模型   
 
