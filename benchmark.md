@@ -1,5 +1,5 @@
 - mobilenet benchmark on xiaomi MI5    
-  fator=1.0 单线程
+  fator=1.0
 
   | framework     | speed    | cpu     | memory   | size     |
   |:-------------:|:--------:|:-------:|:--------:|:--------:|
