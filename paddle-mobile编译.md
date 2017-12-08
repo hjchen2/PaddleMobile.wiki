@@ -73,41 +73,35 @@ make install
 paddle mobile文档中说设置CMAKE_SYSTEM_NAME=Android会自动将WITH_PYTHON、WITH_AVX等设为OFF，实际上并没有，所以一开始我们编出来的静态库有100多M，动态库也有70多M。手动OFF一些选项后，最终在一台ubuntu的虚拟机上编译的paddle_capi_whole静态库在10M左右，另一台centos机器上编出来是13Mz左右。完整的编译命令如上所示。
 
 ## demo开发和编译
-
-
+安卓demo部分参考了dangbo的ncnn-mobile项目，使用paddle capi重写了jni文件，具体可以参考code中jni目录下的mobilenet_jni.cpp文件。   
+- 初始化paddle   
+```c++
+    // init paddle
+    if (paddle_init(0 , NULL) != kPD_NO_ERROR) {
+        __android_log_print(ANDROID_LOG_ERROR, "MobileNet", "init paddle failed");
+    }
+```
+- 加载模型参数   
+```c++
+paddle_error ret = paddle_gradient_machine_create_for_inference_with_parameters(
+            &machine, mobilenet_bin.data(), len);
+```
+- 数据预处理
+由于paddle卷积要求图片是BGR格式的，因此对于RGBA的输入需要做一次转换，并且对数据进行预处理。
+```c++
+        // RGBA --> RGB
+        const float mean_vals[3] = {103.94, 116.78, 123.68};
+        const float norm_vals[3] = {0.017, 0.017, 0.017};
+        for (int i = 0; i < width * height; ++i) {
+            array_r[i] = (indata_t[2] - mean_vals[0]) * norm_vals[0];
+            array_g[i] = (indata_t[1] - mean_vals[1]) * norm_vals[1];
+            array_b[i] = (indata_t[0] - mean_vals[2]) * norm_vals[2];
+            indata_t += 4;
+        }
+```
 
 ## 准备模型
 
 paddle没有
 
 imagenet数据集预训练模型
-
-
-
-
-
-## 执行
-
-
-
-## benchmark
-
-预测耗时
-
-```txt
-12-07 16:34:32.467 15388-15388/com.baidu.mobilenet D/MobileNet: 311.94ms   detect
-12-07 16:34:32.778 15388-15388/com.baidu.mobilenet D/MobileNet: 311.02ms   detect
-12-07 16:34:33.092 15388-15388/com.baidu.mobilenet D/MobileNet: 313.08ms   detect
-12-07 16:34:33.404 15388-15388/com.baidu.mobilenet D/MobileNet: 311.58ms   detect
-12-07 16:34:33.720 15388-15388/com.baidu.mobilenet D/MobileNet: 315.00ms   detect
-12-07 16:34:34.034 15388-15388/com.baidu.mobilenet D/MobileNet: 313.38ms   detect
-12-07 16:34:34.349 15388-15388/com.baidu.mobilenet D/MobileNet: 314.07ms   detect
-```
-
-cpu消耗
-
-25%
-
-内存消耗
-
-22M
