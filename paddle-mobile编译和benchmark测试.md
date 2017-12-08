@@ -1,6 +1,6 @@
 下面的编译过程要求在linux环境上进行，由于编译过程中会自动下载依赖包，所以机器需要能联网，OSX环境会出现各种奇怪的问题，暂时还没有解决。编译过程主要参考paddle mobile中相关的文档，但这些文档非常分散，而且很容易给读者造成困扰。本文结合实践将编译和部署的整个过程记录一下。
 
-##构建独立工具链
+## 构建独立工具链
 
 一般情况下，将代码编译成android平台的可执行程序可以使用Android NDK提供的ndk-build工具，ndk-build依赖jni文件夹，所以需要将代码放至jni目录下，另外还必须得有Android.mk和Application.mk这两个文件。Android.mk文件中定义代码目录、源文件、依赖包和编译链接的一些信息，Application.mk中可以指定编译的目标平台等信息。更改代码或目标平台都可能需要对Application.mk和Android.mk进行改动，甚至需要改jni文件和java工程。
 
