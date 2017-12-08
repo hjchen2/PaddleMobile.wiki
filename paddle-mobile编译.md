@@ -99,9 +99,26 @@ paddle_error ret = paddle_gradient_machine_create_for_inference_with_parameters(
             indata_t += 4;
         }
 ```
+- 编译   
+可以使用ndk-build，也可以使用上面生成的独立工具链进行编译。使用ndk-build编译时需要将mobilenet_jni.cpp文件放在jni目录下，并在jni目录下写好对应的Android.mk和Application.mk文件，需要注意的是编译时需要全链接paddle的libpaddle_capi_whole.a库，最后在jni同级目录下执行ndk-build命令，没有出错的话编译好的文件应该已经在libs目录下了。如果使用独立工具链编译，可以写一个cmake文件（在code的jni目录下已经存在），编译时执行如下命令：
+```shell
+rm -rf build && mkdir build
+cd build
 
-## 准备模型
+cmake .. \
+-DANDROID_ABI=armeabi-v7a \
+-DANDROID_STANDALONE_TOOLCHAIN=/home/xxx/xxx/android-toolchain \
+-DPADDLE_ROOT=/home/xxx/xxx/Paddle/build_android/install \
+-DCMAKE_BUILD_TYPE=MinSizeRel \
+-DBUILD_SHARED_LIBS=ON
 
-paddle没有
+make
+```
+再将编好的文件拷贝到libs目录下对应的ANDROID_ABI目录即可。
 
-imagenet数据集预训练模型
+## 准备模型   
+- caffe2paddle    
+将caffe训练的mobilenet模型转换成paddle模型
+
+- 合并模型   
+
