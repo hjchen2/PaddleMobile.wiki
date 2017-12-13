@@ -23,8 +23,8 @@
   |paddlepaddle   |  303ms   | 25%     | 210M     |  3M      |
   |caffe2         |          |         |          |          |
 
-- mobilenet benchmark on xiaomi MI5 armv7-a（userspace mode）
-  cpu0和cpu1锁频到1363MHz，cpu2和cpu3锁频到1401MHz  
+- mobilenet benchmark on xiaomi MI5 armv7-a（userspace mode）   
+  cpu0和cpu1锁频到1363MHz，cpu2和cpu3锁频到1401MHz     
   fator=1.0
 
   | framework     | speed    | cpu     | memory   | size     |
