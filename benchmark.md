@@ -35,3 +35,5 @@
   |ncnn(4 threads)|  138ms   | 70%     | 43M      |  322K    |
   |paddlepaddle   |  353ms   | 25%     | 210M     |  3M      |
   |caffe2         |          |         |          |          |
+
+在测tensorflow-lite的benchmark过程中，发现tensorflow-lite的8bit量化后计算效率相比float有将近4倍的加速，所以整理了一下tensorflow-lite中使用的一些kernel的加速方案。具体可以查看[tensorflow-lite的计算加速方案](https://github.com/hjchen2/personal/blob/master/tensorflow-lite/tensorflow-lite%E4%B8%AD%E7%9A%84%E8%AE%A1%E7%AE%97%E6%96%B9%E5%BC%8F.md)
